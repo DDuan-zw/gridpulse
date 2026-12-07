@@ -1,0 +1,27 @@
+# Local stand-ins for the Azure services (requires Docker Desktop).
+#   docker compose up -d
+# Azurite   -> Azure Blob emulator   (lake)       http://localhost:10000
+# MLflow    -> tracking + registry   (dev only)   http://localhost:5000
+services:
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    command: azurite-blob --blobHost 0.0.0.0 --loose
+    ports:
+      - "10000:10000"
+    volumes:
+      - azurite-data:/data
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow-data:/mlflow
+
+volumes:
+  azurite-data:
+  mlflow-data:

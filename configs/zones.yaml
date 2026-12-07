@@ -1,0 +1,58 @@
+# Area hierarchy: BA total -> load zones, with representative weather stations.
+# Station weights are within-zone weights. BA-level weather is load-weighted
+# across zones at feature-build time (computed from data, not configured here).
+timezone: America/New_York
+
+bas:
+  NYIS:
+    name: New York ISO
+    eia_respondent: NYIS
+    zones:
+      - {id: NYIS.A, name: West,          nyiso_name: WEST,   ptid: 61752, eia_subba: ZONA,
+         stations: [{id: buffalo,      lat: 42.886, lon: -78.878, weight: 1.0}]}
+      - {id: NYIS.B, name: Genesee,       nyiso_name: GENESE, ptid: 61753, eia_subba: ZONB,
+         stations: [{id: rochester,    lat: 43.157, lon: -77.616, weight: 1.0}]}
+      - {id: NYIS.C, name: Central,       nyiso_name: CENTRL, ptid: 61754, eia_subba: ZONC,
+         stations: [{id: syracuse,     lat: 43.049, lon: -76.147, weight: 1.0}]}
+      - {id: NYIS.D, name: North,         nyiso_name: NORTH,  ptid: 61755, eia_subba: ZOND,
+         stations: [{id: plattsburgh,  lat: 44.699, lon: -73.453, weight: 1.0}]}
+      - {id: NYIS.E, name: Mohawk Valley, nyiso_name: MHK VL, ptid: 61756, eia_subba: ZONE,
+         stations: [{id: utica,        lat: 43.101, lon: -75.233, weight: 1.0}]}
+      - {id: NYIS.F, name: Capital,       nyiso_name: CAPITL, ptid: 61757, eia_subba: ZONF,
+         stations: [{id: albany,       lat: 42.653, lon: -73.756, weight: 1.0}]}
+      - {id: NYIS.G, name: Hudson Valley, nyiso_name: HUD VL, ptid: 61758, eia_subba: ZONG,
+         stations: [{id: poughkeepsie, lat: 41.700, lon: -73.921, weight: 1.0}]}
+      - {id: NYIS.H, name: Millwood,      nyiso_name: MILLWD, ptid: 61759, eia_subba: ZONH,
+         stations: [{id: mount_kisco,  lat: 41.204, lon: -73.727, weight: 1.0}]}
+      - {id: NYIS.I, name: Dunwoodie,     nyiso_name: DUNWOD, ptid: 61760, eia_subba: ZONI,
+         stations: [{id: yonkers,      lat: 40.931, lon: -73.899, weight: 1.0}]}
+      - {id: NYIS.J, name: New York City, nyiso_name: N.Y.C., ptid: 61761, eia_subba: ZONJ,
+         stations: [{id: nyc,          lat: 40.783, lon: -73.965, weight: 1.0}]}
+      - {id: NYIS.K, name: Long Island,   nyiso_name: LONGIL, ptid: 61762, eia_subba: ZONK,
+         stations: [{id: islip,        lat: 40.730, lon: -73.210, weight: 1.0}]}
+
+  ISNE:
+    name: ISO New England
+    eia_respondent: ISNE
+    # eia_subba codes to be verified against the EIA API in Phase 1.
+    zones:
+      - {id: ISNE.ME,   name: Maine,                   isone_id: 4001, eia_subba: "4001",
+         stations: [{id: portland_me, lat: 43.661, lon: -70.255, weight: 0.6},
+                    {id: bangor,      lat: 44.801, lon: -68.778, weight: 0.4}]}
+      - {id: ISNE.NH,   name: New Hampshire,           isone_id: 4002, eia_subba: "4002",
+         stations: [{id: manchester,  lat: 42.995, lon: -71.455, weight: 1.0}]}
+      - {id: ISNE.VT,   name: Vermont,                 isone_id: 4003, eia_subba: "4003",
+         stations: [{id: burlington,  lat: 44.476, lon: -73.212, weight: 1.0}]}
+      - {id: ISNE.CT,   name: Connecticut,             isone_id: 4004, eia_subba: "4004",
+         stations: [{id: hartford,    lat: 41.764, lon: -72.685, weight: 0.5},
+                    {id: bridgeport,  lat: 41.186, lon: -73.195, weight: 0.5}]}
+      - {id: ISNE.RI,   name: Rhode Island,            isone_id: 4005, eia_subba: "4005",
+         stations: [{id: providence,  lat: 41.824, lon: -71.413, weight: 1.0}]}
+      - {id: ISNE.SEMA, name: Southeast Massachusetts, isone_id: 4006, eia_subba: "4006",
+         stations: [{id: brockton,    lat: 42.083, lon: -71.019, weight: 0.5},
+                    {id: new_bedford, lat: 41.636, lon: -70.934, weight: 0.5}]}
+      - {id: ISNE.WCMA, name: West/Central Massachusetts, isone_id: 4007, eia_subba: "4007",
+         stations: [{id: worcester,   lat: 42.263, lon: -71.802, weight: 0.5},
+                    {id: springfield, lat: 42.101, lon: -72.590, weight: 0.5}]}
+      - {id: ISNE.NEMA, name: Northeast Massachusetts / Boston, isone_id: 4008, eia_subba: "4008",
+         stations: [{id: boston,      lat: 42.360, lon: -71.059, weight: 1.0}]}
