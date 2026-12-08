@@ -4,7 +4,7 @@
 
 GridPulse forecasts tomorrow's hourly load (P10/P50/P90) for **21 hierarchical series**: the ISO-NE and NYISO totals plus their 8 + 11 load zones. Every forecast is scored daily against actuals **and against the grid operators' own published forecasts**.
 
-> Status: 🚧 Phase 1 (data ingestion). See the roadmap below.
+> Status: ✅ Phase 1 (data) complete, Phase 2 (modeling) next. See the roadmap below.
 
 ## Why it's interesting
 - **Live ground truth.** Actual load arrives within hours, so monitoring measures real accuracy, not simulated drift.
@@ -37,7 +37,7 @@ Data lands in `data/lake/raw/<source>/<dataset>/<YYYY-MM>.parquet`, or in Azure 
 
 ## Roadmap
 - [x] 0. Scaffold: uv, ruff, mypy, pytest, CI, docker-compose
-- [ ] 1. Data: NYISO ✅, Open-Meteo ✅, EIA-930 (needs key), contracts ✅, backfill
+- [x] 1. Data: NYISO, EIA-930 and Open-Meteo clients, Pandera contracts, 2019→now backfill, [data-quality report](docs/data_quality.md)
 - [ ] 2. Modeling: point-in-time features, LightGBM quantile, conformal, reconciliation, backtests, MLflow
 - [ ] 3. Serving: FastAPI + Docker
 - [ ] 4. Cloud: Terraform, Azure Container Apps, OIDC CI/CD
@@ -45,5 +45,15 @@ Data lands in `data/lake/raw/<source>/<dataset>/<YYYY-MM>.parquet`, or in Azure 
 - [ ] 6. Dashboard + docs
 - [ ] 7. Chronos-2 challenger (local GPU fine-tune)
 - [ ] 8. Agentic grid analyst (MCP server)
+
+### Data findings that shape Phase 2
+- **NYISO** zones sum to the BA total within 0.03%, and EIA-930 matches NYISO's own zonal load within 0.1%.
+- **ISO-NE**: EIA-930's 8 zones do *not* sum to its BA total. The gap has a daily shape
+  (≈ −790 MW at 3 am, ≈ +680 MW at noon ET), so the two are defined differently; the timestamps are not misaligned.
+  The ISNE total target is therefore the sum of its zones (a coherent hierarchy), and the EIA ISNE total and
+  forecast are used only as a benchmark.
+- **EIA-930** occasionally publishes 0 MW; such hours are treated as missing.
+- **Archived day-ahead weather**: temperature from 2021-03, other variables only from 2024-01.
+  Observed weather covers 2019→now, which enables the forecast-vs-observed weather ablation.
 
 See [`docs/adr/0001-stack-choices.md`](docs/adr/0001-stack-choices.md) for design decisions.

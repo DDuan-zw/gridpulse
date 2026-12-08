@@ -73,13 +73,15 @@ def ingest_weather(
     end: date | None = None,
     lake: Lake | None = None,
     model: str | None = None,
+    pause_s: float = 1.0,
 ) -> list[str]:
+    """`pause_s` throttles requests: the free tier allows ~5,000 weighted calls/hour."""
     lake = lake or Lake()
     stations = get_topology().stations()
     rel_dir = f"raw/weather/{vintage}"
     with make_client() as client:
         if vintage == "forecast":
-            df = openmeteo.fetch(client, "forecast", stations, model=model)
+            df = openmeteo.fetch(client, "forecast", stations, model=model, pause_s=pause_s)
             issued = pd.Timestamp.now(tz="UTC").floor("h")
             rel = f"{rel_dir}/issued={issued:%Y-%m-%dT%H}.parquet"
             return [lake.write_parquet(WeatherSchema.validate(df), rel)]
@@ -89,9 +91,12 @@ def ingest_weather(
         for month in month_starts(start, end):
             # Always fetch the whole month (up to today) so each partition is complete.
             m_end = min(next_month(month) - timedelta(days=1), today_market())
-            df = openmeteo.fetch(client, vintage, stations, month, m_end, model=model)
+            df = openmeteo.fetch(
+                client, vintage, stations, month, m_end, model=model, pause_s=pause_s
+            )
             in_month = df["ts_utc"].dt.strftime("%Y-%m") == f"{month:%Y-%m}"
             written += _write_by_month(lake, df[in_month], rel_dir, "ts_utc", WeatherSchema)
+            log.info("weather %s %s: %d rows", vintage, f"{month:%Y-%m}", int(in_month.sum()))
         return written
 
 
@@ -108,17 +113,22 @@ def ingest_eia(start: date, end: date, lake: Lake | None = None) -> list[str]:
             s = datetime.combine(month, time(0))
             e = datetime.combine(next_month(month), time(0))  # hour-ending covers month end
             region = eia.fetch_region(client, key.get_secret_value(), topo.bas.keys(), s, e)
-            in_month = region["ts_utc"].dt.strftime("%Y-%m") == f"{month:%Y-%m}"
-            written += _write_by_month(
-                lake, region[in_month], "raw/eia/region", "ts_utc", EiaRegionSchema
-            )
+            written += _write_month(lake, region, month, "raw/eia/region", EiaRegionSchema)
             subs = [
                 eia.fetch_subregion(client, key.get_secret_value(), ba, s, e, topo)
                 for ba in topo.bas
             ]
-            sub = pd.concat(subs, ignore_index=True)
-            in_month = sub["ts_utc"].dt.strftime("%Y-%m") == f"{month:%Y-%m}"
-            written += _write_by_month(
-                lake, sub[in_month], "raw/eia/subregion", "ts_utc", LoadSchema
-            )
+            sub = pd.concat([x for x in subs if not x.empty] or [pd.DataFrame()])
+            # Subregion data is published with a longer lag than BA totals.
+            written += _write_month(lake, sub, month, "raw/eia/subregion", LoadSchema)
     return written
+
+
+def _write_month(
+    lake: Lake, df: pd.DataFrame, month: date, rel_dir: str, schema: type[pa.DataFrameModel]
+) -> list[str]:
+    if df.empty:
+        log.warning("no rows for %s %s (not yet published?)", rel_dir, f"{month:%Y-%m}")
+        return []
+    in_month = df["ts_utc"].dt.strftime("%Y-%m") == f"{month:%Y-%m}"
+    return _write_by_month(lake, df[in_month], rel_dir, "ts_utc", schema)

@@ -49,6 +49,20 @@ def zones() -> None:
             typer.echo(f"  {z.id:<10} {z.name:<34} eia={z.eia_subba:<5} stations: {names}")
 
 
+@app.command()
+def quality(
+    out: Annotated[str, typer.Option(help="Markdown report path")] = "docs/data_quality.md",
+) -> None:
+    """Coverage, gaps and cross-source consistency of the raw lake."""
+    from pathlib import Path
+
+    from gridpulse.quality import build_report
+
+    report = build_report()
+    Path(out).write_text(report, encoding="utf-8")
+    typer.echo(report)
+
+
 @ingest.command("nyiso-load")
 def nyiso_load(start: Start = None, end: End = None) -> None:
     """NYISO zonal actual load (palIntegrated)."""
@@ -67,12 +81,13 @@ def weather(
     start: Start = None,
     end: End = None,
     model: Annotated[str | None, typer.Option(help="Open-Meteo model, e.g. gfs_seamless")] = None,
+    pause: Annotated[float, typer.Option(help="Seconds between requests (rate limit)")] = 1.0,
 ) -> None:
     """Open-Meteo weather for every configured station."""
     if vintage not in ("observed", "day_ahead", "forecast"):
         raise typer.BadParameter("vintage must be observed, day_ahead or forecast")
     s, e = _range(start, end)
-    _report(pipeline.ingest_weather(vintage, s, e, model=model))  # type: ignore[arg-type]
+    _report(pipeline.ingest_weather(vintage, s, e, model=model, pause_s=pause))  # type: ignore[arg-type]
 
 
 @ingest.command("eia")

@@ -30,6 +30,18 @@ def test_subregion_maps_to_zone_ids(topology: Topology) -> None:
     assert df["area"].tolist() == ["NYIS.J"]
 
 
+def test_empty_month_writes_nothing(tmp_path: object) -> None:
+    """Subregion data lags BA totals: an empty month must be skipped, not crash."""
+    from datetime import date
+
+    from gridpulse.ingest.pipeline import _write_month
+    from gridpulse.storage import Lake
+
+    lake = Lake(str(tmp_path))
+    empty = eia.parse_subregion([], "NYIS", None)  # type: ignore[arg-type]
+    assert _write_month(lake, empty, date(2026, 12, 1), "raw/eia/subregion", LoadSchema) == []
+
+
 @respx.mock
 def test_paging_reads_every_page() -> None:
     route = respx.get(f"{eia.BASE_URL}/region-data/data/")
