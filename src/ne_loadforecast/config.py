@@ -15,7 +15,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_prefix="GRIDPULSE_", env_file=REPO_ROOT / ".env", extra="ignore"
+        env_prefix="NE_LOADFORECAST_", env_file=REPO_ROOT / ".env", extra="ignore"
     )
 
     eia_api_key: SecretStr | None = None
@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     zones_file: Path = REPO_ROOT / "configs" / "zones.yaml"
     http_timeout_s: float = 60.0
     # Generic client name only: no personal contact details in outbound requests.
-    user_agent: str = "gridpulse/0.1"
+    user_agent: str = "ne-loadforecast/0.1"
 
 
 class Station(BaseModel):

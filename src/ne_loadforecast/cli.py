@@ -1,4 +1,4 @@
-"""`gridpulse` command line. Example: `uv run gridpulse ingest nyiso-load --start 2025-01-01`."""
+"""`ne-loadforecast` command line, e.g. `uv run ne-loadforecast ingest eia --start 2025-01-01`."""
 
 from __future__ import annotations
 
@@ -8,9 +8,9 @@ from typing import Annotated
 
 import typer
 
-from gridpulse.config import get_topology
-from gridpulse.ingest import pipeline
-from gridpulse.timeutils import today_market
+from ne_loadforecast.config import get_topology
+from ne_loadforecast.ingest import pipeline
+from ne_loadforecast.timeutils import today_market
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 ingest = typer.Typer(no_args_is_help=True, help="Fetch source data into the lake.")
@@ -56,7 +56,7 @@ def quality(
     """Coverage, gaps and cross-source consistency of the raw lake."""
     from pathlib import Path
 
-    from gridpulse.quality import build_report
+    from ne_loadforecast.quality import build_report
 
     report = build_report()
     Path(out).write_text(report, encoding="utf-8")

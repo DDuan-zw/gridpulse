@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from gridpulse.storage import Lake
+from ne_loadforecast.storage import Lake
 
 
 def test_roundtrip_and_overwrite(tmp_path: Path) -> None:

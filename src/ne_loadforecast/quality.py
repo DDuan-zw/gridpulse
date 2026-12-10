@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from gridpulse.storage import Lake
+from ne_loadforecast.storage import Lake
 
 
 def coverage(df: pd.DataFrame, key: str, ts: str = "ts_utc") -> pd.DataFrame:
@@ -68,7 +68,7 @@ def eia_vs_nyiso(eia_zonal: pd.DataFrame, nyiso: pd.DataFrame) -> pd.DataFrame:
 
 def build_report(lake: Lake | None = None) -> str:
     lake = lake or Lake()
-    out = ["# GridPulse data-quality report", ""]
+    out = ["# NE_LoadForecast data-quality report", ""]
 
     def section(title: str, df: pd.DataFrame) -> None:
         out.extend([f"## {title}", "", df.to_markdown() if not df.empty else "_no data_", ""])

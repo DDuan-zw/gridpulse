@@ -4,7 +4,7 @@
 - Date: 2026-12-07
 
 ## Context
-GridPulse is a portfolio-grade, live, day-ahead load forecasting platform for ISO-NE and NYISO.
+NE_LoadForecast is a portfolio-grade, live, day-ahead load forecasting platform for ISO-NE and NYISO.
 Constraints: free public data, Azure, about $20/month of cloud spend, and a single maintainer.
 
 ## Decisions

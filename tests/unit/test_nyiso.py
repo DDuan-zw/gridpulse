@@ -6,9 +6,9 @@ from datetime import date
 import pandas as pd
 import pytest
 
-from gridpulse.config import Topology
-from gridpulse.contracts import LoadForecastSchema, LoadSchema
-from gridpulse.ingest.nyiso import parse_isolf, parse_pal_integrated
+from ne_loadforecast.config import Topology
+from ne_loadforecast.contracts import LoadForecastSchema, LoadSchema
+from ne_loadforecast.ingest.nyiso import parse_isolf, parse_pal_integrated
 
 Read = Callable[[str], bytes]
 

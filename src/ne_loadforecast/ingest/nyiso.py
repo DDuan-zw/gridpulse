@@ -23,9 +23,9 @@ from typing import Literal
 import httpx
 import pandas as pd
 
-from gridpulse.config import Topology
-from gridpulse.ingest.http import get
-from gridpulse.timeutils import MARKET_TZ, days, month_start, next_month, today_market
+from ne_loadforecast.config import Topology
+from ne_loadforecast.ingest.http import get
+from ne_loadforecast.timeutils import MARKET_TZ, days, month_start, next_month, today_market
 
 log = logging.getLogger(__name__)
 

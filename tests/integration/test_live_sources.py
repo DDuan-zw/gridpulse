@@ -5,11 +5,11 @@ from datetime import datetime, timedelta
 import pandas as pd
 import pytest
 
-from gridpulse.config import Topology, get_settings
-from gridpulse.contracts import LoadSchema, WeatherSchema
-from gridpulse.ingest import eia, nyiso, openmeteo
-from gridpulse.ingest.http import make_client
-from gridpulse.timeutils import today_market
+from ne_loadforecast.config import Topology, get_settings
+from ne_loadforecast.contracts import LoadSchema, WeatherSchema
+from ne_loadforecast.ingest import eia, nyiso, openmeteo
+from ne_loadforecast.ingest.http import make_client
+from ne_loadforecast.timeutils import today_market
 
 pytestmark = pytest.mark.integration
 

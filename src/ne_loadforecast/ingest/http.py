@@ -14,7 +14,7 @@ from tenacity import (
     wait_exponential_jitter,
 )
 
-from gridpulse.config import get_settings
+from ne_loadforecast.config import get_settings
 
 log = logging.getLogger(__name__)
 

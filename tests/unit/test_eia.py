@@ -4,9 +4,9 @@ import httpx
 import pandas as pd
 import respx
 
-from gridpulse.config import Topology
-from gridpulse.contracts import EiaRegionSchema, LoadSchema
-from gridpulse.ingest import eia
+from ne_loadforecast.config import Topology
+from ne_loadforecast.contracts import EiaRegionSchema, LoadSchema
+from ne_loadforecast.ingest import eia
 
 
 def test_region_period_is_hour_ending() -> None:
@@ -34,8 +34,8 @@ def test_empty_month_writes_nothing(tmp_path: object) -> None:
     """Subregion data lags BA totals: an empty month must be skipped, not crash."""
     from datetime import date
 
-    from gridpulse.ingest.pipeline import _write_month
-    from gridpulse.storage import Lake
+    from ne_loadforecast.ingest.pipeline import _write_month
+    from ne_loadforecast.storage import Lake
 
     lake = Lake(str(tmp_path))
     empty = eia.parse_subregion([], "NYIS", None)  # type: ignore[arg-type]

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from gridpulse.config import Topology, get_topology
+from ne_loadforecast.config import Topology, get_topology
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

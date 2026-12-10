@@ -4,9 +4,9 @@ from datetime import date
 
 import pandas as pd
 
-from gridpulse.config import Station
-from gridpulse.contracts import WeatherSchema
-from gridpulse.ingest.openmeteo import WEATHER_COLUMNS, _params, _parse_one
+from ne_loadforecast.config import Station
+from ne_loadforecast.contracts import WeatherSchema
+from ne_loadforecast.ingest.openmeteo import WEATHER_COLUMNS, _params, _parse_one
 
 Read = Callable[[str], bytes]
 

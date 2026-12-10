@@ -1,6 +1,6 @@
 import pandas as pd
 
-from gridpulse.quality import coverage, zone_sum_vs_total
+from ne_loadforecast.quality import coverage, zone_sum_vs_total
 
 
 def test_coverage_counts_missing_hours() -> None:

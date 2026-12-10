@@ -1,4 +1,4 @@
-# GridPulse data-quality report
+# NE_LoadForecast data-quality report
 
 ## NYISO zonal load coverage
 

@@ -1,4 +1,4 @@
-from gridpulse.contracts.schemas import (
+from ne_loadforecast.contracts.schemas import (
     EiaRegionSchema,
     LoadForecastSchema,
     LoadSchema,

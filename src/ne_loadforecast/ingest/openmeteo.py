@@ -24,8 +24,8 @@ from typing import Any, Literal
 import httpx
 import pandas as pd
 
-from gridpulse.config import Station
-from gridpulse.ingest.http import get
+from ne_loadforecast.config import Station
+from ne_loadforecast.ingest.http import get
 
 log = logging.getLogger(__name__)
 

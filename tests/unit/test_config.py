@@ -1,4 +1,4 @@
-from gridpulse.config import Topology
+from ne_loadforecast.config import Topology
 
 
 def test_topology_has_19_zones(topology: Topology) -> None:

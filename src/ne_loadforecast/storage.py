@@ -12,7 +12,7 @@ from pathlib import Path
 import fsspec
 import pandas as pd
 
-from gridpulse.config import REPO_ROOT, get_settings
+from ne_loadforecast.config import REPO_ROOT, get_settings
 
 
 class Lake:

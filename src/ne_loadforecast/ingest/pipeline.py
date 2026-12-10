@@ -12,12 +12,12 @@ from typing import TYPE_CHECKING
 
 import pandas as pd
 
-from gridpulse.config import get_settings, get_topology
-from gridpulse.contracts import EiaRegionSchema, LoadForecastSchema, LoadSchema, WeatherSchema
-from gridpulse.ingest import eia, nyiso, openmeteo
-from gridpulse.ingest.http import make_client
-from gridpulse.storage import Lake
-from gridpulse.timeutils import month_starts, next_month, today_market
+from ne_loadforecast.config import get_settings, get_topology
+from ne_loadforecast.contracts import EiaRegionSchema, LoadForecastSchema, LoadSchema, WeatherSchema
+from ne_loadforecast.ingest import eia, nyiso, openmeteo
+from ne_loadforecast.ingest.http import make_client
+from ne_loadforecast.storage import Lake
+from ne_loadforecast.timeutils import month_starts, next_month, today_market
 
 if TYPE_CHECKING:
     import pandera.pandas as pa
@@ -104,7 +104,7 @@ def ingest_weather(
 def ingest_eia(start: date, end: date, lake: Lake | None = None) -> list[str]:
     key = get_settings().eia_api_key
     if key is None:
-        raise RuntimeError("GRIDPULSE_EIA_API_KEY is not set (see .env.example)")
+        raise RuntimeError("NE_LOADFORECAST_EIA_API_KEY is not set (see .env.example)")
     lake = lake or Lake()
     topo = get_topology()
     written: list[str] = []

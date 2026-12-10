@@ -20,8 +20,8 @@ from typing import Any
 import httpx
 import pandas as pd
 
-from gridpulse.config import Topology
-from gridpulse.ingest.http import get
+from ne_loadforecast.config import Topology
+from ne_loadforecast.ingest.http import get
 
 log = logging.getLogger(__name__)
 
